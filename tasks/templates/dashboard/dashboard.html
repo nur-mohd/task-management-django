@@ -36,6 +36,7 @@
         <!-- stats Grid -->
          <div class="grid grid-cols-4 gap-6 mb-8">
             <!-- Total Task -->
+            <a href="{% url 'manager-dashboard' %}">
              <div class="bg-white rounded-xl p-6 shadow-sm">
                  <h3 class="text-sm font-medium text-gray-500 mb-4">TOTAL TASK</h3>
                  <div class="flex justify-between items-start">
@@ -52,8 +53,9 @@
                    </div>
                  </div>
              </div>
-
+            </a>
              <!-- COMPLETED TASK -->
+              <a href="{% url 'manager-dashboard' %}?type=completed">
              <div class="bg-white rounded-xl p-6 shadow-sm">
                  <h3 class="text-sm font-medium text-gray-500 mb-4">COMPLETED TASK</h3>
                  <div class="flex justify-between items-start">
@@ -74,8 +76,10 @@
                    </div>
                  </div>
               </div>
-
-             <!-- TASK IN PROGRESS  -->
+            </a> 
+            
+              <!-- TASK IN PROGRESS  -->
+             <a href="{% url 'manager-dashboard' %}?type=in_progress">
              <div class="bg-white rounded-xl p-6 shadow-sm">
                  <h3 class="text-sm font-medium text-gray-500 mb-4"> TASK IN PROGRESS </h3>
                  <div class="flex justify-between items-start">
@@ -98,8 +102,9 @@
                    </div>
                  </div>
              </div>
-
+            </a>
              <!-- TODOS -->
+             <a href="{% url 'manager-dashboard' %}?type=pending"> 
              <div class="bg-white rounded-xl p-6 shadow-sm">
                  <h3 class="text-sm font-medium text-gray-500 mb-4">TODOS</h3>
                  <div class="flex justify-between items-start">
@@ -117,6 +122,7 @@
                    </div>
                  </div>
              </div>
+            </a>
          </div>
     
          {% block tasks %}
