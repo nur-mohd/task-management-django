@@ -16,7 +16,7 @@
         {% endif %}
     </div>
     <form method="POST">
-        {% comment %} <input type="text" class="border-2 border-gray-300 w-full rounded-lg shadow-sm focus:border-rose-500 focus:ring-2 focus:ring-rose-500" placeholder="Enter Task Title" > {% endcomment %}
+       
         {% csrf_token %}
         {{task_form}}
         {{task_detail_form}}
