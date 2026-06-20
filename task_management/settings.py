@@ -14,8 +14,9 @@ SECRET_KEY = 'django-insecure-8xhm-3sp0c^zv8l&u&#w3cf(&az*qy-@p3(76l4^=@da9)s@he
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
-CSRF_TRUSTED_ORIGINS = ['https://*.onrender.com', 'http://127.0.0.1:8000']
+# ALLOWED_HOSTS = ['*']
+# CSRF_TRUSTED_ORIGINS = ['https://*.onrender.com', 'http://127.0.0.1:8000']
+ALLOWED_HOSTS = []
 
 
 # Application definition
@@ -80,26 +81,26 @@ WSGI_APPLICATION = 'task_management.wsgi.application'
 #     }
 # }
 
-
-DATABASES = {
-    'default': dj_database_url.config(
-        # Replace this value with your local database's connection string.
-        default='postgresql://task_manager_db_rnjp_user:VPxOv2uxoezc986JjGxuMDHe4qZiKrOV@dpg-d8qnair7uimc73e6d5r0-a.oregon-postgres.render.com/task_manager_db_rnjp',
-        conn_max_age=600
-    )
-}
+#POSTGRESS FOR DEPLOYMENT
+# DATABASES = {
+#     'default': dj_database_url.config(
+#         # Replace this value with your local database's connection string.
+#         default='postgresql://task_manager_db_rnjp_user:VPxOv2uxoezc986JjGxuMDHe4qZiKrOV@dpg-d8qnair7uimc73e6d5r0-a.oregon-postgres.render.com/task_manager_db_rnjp',
+#         conn_max_age=600
+#     )
+# }
 
 #POSTGRES
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.postgresql',
-#         'NAME': 'task_management',
-#         'USER': 'postgres',
-#         'PASSWORD': '193142',
-#         'HOST': 'localhost',
-#         'PORT': '5432'
-#     }
-# }
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'task_management',
+        'USER': 'postgres',
+        'PASSWORD': '193142',
+        'HOST': 'localhost',
+        'PORT': '5432'
+    }
+}
 
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
