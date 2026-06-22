@@ -20,13 +20,18 @@ class TaskForm(forms.Form):
 
 class StyledFormMixin:
     '''Mixing to apply style to form field'''
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.apply_styled_widget()    
+        
     default_classes = "border-2 border-gray-300 w-full p-3 rounded-lg shadow-sm focus:outline-none focus:border-rose-500 focus:ring-rose-500"
+    
     def apply_styled_widget(self):
         for field_name, field in self.fields.items():
-            if isinstance(field.widget, forms.TextInput):
+            if isinstance(field.widget, (forms.TextInput, forms.EmailInput, forms.PasswordInput)):
                 field.widget.attrs.update({
                     'class': self.default_classes,
-                    'placeholder': f"Enter {field.label.lower()}"
+                    'placeholder': f"Enter {(field.label or field_name).lower()}"
                 })
                 
             elif isinstance(field.widget, forms.Textarea):
@@ -56,18 +61,10 @@ class TaskModelForm(StyledFormMixin, forms.ModelForm):
             'due_date': forms.SelectDateWidget,
             'assigned_to': forms.CheckboxSelectMultiple
         }
-       
-    '''Using mixing widget'''
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.apply_styled_widget()
+        
         
 class TaskDetailModelForm(StyledFormMixin,forms.ModelForm):
     class Meta:
         model = TaskDetail
         fields = ['priority', 'notes']
-    
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.apply_styled_widget()    
         
