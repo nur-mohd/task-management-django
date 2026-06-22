@@ -25,12 +25,25 @@ class CustomRegistrationForm(forms.ModelForm):
     
     def clean_password1(self):
         password1 = self.cleaned_data.get('password1')
+        errors = []
         
         if len(password1) < 8:
-            raise forms.ValidationError("password must be at least 8 character long")
+            errors.append("password must be at least 8 character long")
         
-        elif re.match(r"^(?=.*[\d])(?=.*[A-Z])(?=.*[a-z])(?=.*[@#$])[\w\d@#$]{8,}$", password1):
-            raise forms.ValidationError(
-                "Password must be include Uppercase, Lowercase, number & special character"
-            )
+        if 'abc' not in  password1:
+            errors.append("password must be include abc")
             
+        if errors:
+            raise forms.ValidationError(errors)
+            
+        return password1
+    
+    def clean(self): #non field error
+        cleaned_data = super().clean()
+        password1 = cleaned_data.get('password1')
+        confirm_password = cleaned_data.get('confirm_password')
+        
+        if password1 != confirm_password:
+            raise forms.ValidationError("password do not match")
+        
+        return cleaned_data
