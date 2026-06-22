@@ -8,6 +8,5 @@ class RegisterForm(UserCreationForm):
         
     def __init__(self, *args, **kwargs):
         super(UserCreationForm,self).__init__(*args, **kwargs)
-        # self.fields['username'].help_text=None
         for fieldName in ['username', 'password1', 'password2']:
             self.fields[fieldName].help_text = None
