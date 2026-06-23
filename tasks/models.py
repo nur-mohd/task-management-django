@@ -1,4 +1,6 @@
 from django.db import models
+from django.db.models.signals import post_save, pre_save
+from django.dispatch import receiver
 
 class Employee(models.Model):
     name = models.CharField(max_length=100)
@@ -60,3 +62,20 @@ class Project(models.Model):
     
     def __str__(self):
          return self.name
+     
+#signals
+# @receiver(post_save, sender=Task)
+# def notify_task_creattion(sender, instance, created, **kwargs):
+#     print('sender', sender)
+#     print('instance', instance)
+#     print(kwargs)
+#     print(created)
+#     if created:
+#         instance.is_completed = True
+#         instance.save()
+@receiver(pre_save, sender=Task)
+def notify_task_creattion(sender, instance, **kwargs):
+    print('sender', sender)
+    print('instance', instance)
+    print(kwargs)
+    instance.is_completed = True
