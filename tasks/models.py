@@ -1,6 +1,7 @@
 from django.db import models
-from django.db.models.signals import post_save, pre_save
+from django.db.models.signals import m2m_changed
 from django.dispatch import receiver
+from django.core.mail import send_mail
 
 class Employee(models.Model):
     name = models.CharField(max_length=100)
@@ -64,18 +65,17 @@ class Project(models.Model):
          return self.name
      
 #signals
-# @receiver(post_save, sender=Task)
-# def notify_task_creattion(sender, instance, created, **kwargs):
-#     print('sender', sender)
-#     print('instance', instance)
-#     print(kwargs)
-#     print(created)
-#     if created:
-#         instance.is_completed = True
-#         instance.save()
-@receiver(pre_save, sender=Task)
-def notify_task_creattion(sender, instance, **kwargs):
-    print('sender', sender)
-    print('instance', instance)
-    print(kwargs)
-    instance.is_completed = True
+
+@receiver(m2m_changed, sender=Task.assigned_to.through)
+def notify_employees_on_task_creation(sender, instance, action, **kwargs):
+    if action == 'post_add':
+        print(instance, instance.assigned_to.all())
+        assigned_emails = [emp.email for emp in instance.assigned_to.all()]
+        print("checking emails.......", assigned_emails)
+        send_mail(
+            "New task assigned",
+            f"You have been assigned to task: {instance.title}",
+            "nurmohammad6465@gmail.com",
+            assigned_emails,
+            fail_silently=False
+        )
