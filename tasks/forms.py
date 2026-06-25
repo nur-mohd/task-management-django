@@ -46,6 +46,11 @@ class StyledFormMixin:
                     'class': "border-2 border-gray-300 p-3 rounded-lg shadow-sm focus:outline-none focus:border-rose-500 focus:ring-rose-500"
                 })
                 
+            elif isinstance(field.widget, forms.Select):
+                field.widget.attrs.update({
+                      'class': self.default_classes
+                })    # AssignRoleForm e ModelChoiceField use korci se jonno eti add korci,,,,forms.Select
+                
             elif isinstance(field.widget, forms.CheckboxSelectMultiple):
                 field.widget.attrs.update({
                     'class': "space-y-2"
