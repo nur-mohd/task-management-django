@@ -73,8 +73,6 @@ def admin_dashboard(request):
         Prefetch('groups', queryset=Group.objects.all(), to_attr='all_groups')
     ).all()  # Aro besi optimize
     
-    print(users)
-    
     # for user in users:
         #if user.groups.exists(): # optimize kore
            # user.group_name = user.groups.first().name  # optimize kore
