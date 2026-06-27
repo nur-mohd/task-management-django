@@ -7,6 +7,26 @@ from django.db.models import Q, Count, Avg, Max, Min
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test, permission_required
 from users.views import is_admin
+from django.http import HttpResponse
+from django.views import View
+
+
+
+
+# Class Based View Re-use example
+
+class Greetings(View):
+    greetings = 'Hello Everyone'
+
+    def get(self, request):
+        return HttpResponse(self.greetings)
+
+    
+class HiGreetings(Greetings):
+    greetings = 'Hi Everyone'
+
+
+
 
 # Create your views here.
 
