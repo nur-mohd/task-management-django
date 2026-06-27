@@ -6,6 +6,7 @@ from datetime import date
 from django.db.models import Q, Count, Avg, Max, Min
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test, permission_required
+from users.views import is_admin
 
 # Create your views here.
 
@@ -45,7 +46,8 @@ def manager_dashboard(request):
     
     context = {
         "tasks": tasks,
-        "counts": counts
+        "counts": counts,
+        "role": 'manager'
     }
     return render(request, "dashboard/manager-dashboard.html", context)
 
@@ -142,3 +144,15 @@ def task_details(request, task_id):
         task.save()
         return redirect('task-details', task.id)
     return render(request, 'task_details.html', {"task": task, 'status_choices': status_choices})
+
+
+@login_required
+def dashboard(request):
+    if is_admin(request.user):
+        return redirect('admin-dashboard')
+    elif is_manager(request.user):
+        return redirect('manager-dashboard')
+    elif is_employee(request.user):
+        return redirect('user-dashboard')
+
+    return redirect('no-permission')
