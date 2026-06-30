@@ -262,8 +262,8 @@ def task_details(request, task_id):
 
 
 class TaskDetail(DetailView):
-    model  = Task
-    context_object_name = ''
+    model = Task
+    context_object_name = 'task'
     template_name = 'task_details.html'
     pk_url_kwarg = 'task_id'
     
