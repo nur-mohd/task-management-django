@@ -5,9 +5,9 @@ from tasks.models import Task
 @receiver(m2m_changed, sender=Task.assigned_to.through)
 def notify_employees_on_task_creation(sender, instance, action, **kwargs):
     if action == 'post_add':
-        print(instance, instance.assigned_to.all())
+        # print(instance, instance.assigned_to.all())
         assigned_emails = [emp.email for emp in instance.assigned_to.all()]
-        print("checking emails.......", assigned_emails)
+        # print("checking emails.......", assigned_emails)
         send_mail(
             "New task assigned",
             f"You have been assigned to task: {instance.title}",
@@ -19,7 +19,7 @@ def notify_employees_on_task_creation(sender, instance, action, **kwargs):
 @receiver(post_delete, sender=Task)
 def delete_associate_details(sender, instance, **kwargs):
     if instance.details:
-        print(instance)
+        # print(instance)
         instance.details.delete()
         
-        print("Delete Successfully")
+        # print("Delete Successfully")

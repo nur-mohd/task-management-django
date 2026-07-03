@@ -1,13 +1,13 @@
 from django.shortcuts import render, redirect, HttpResponse
 from django.contrib.auth.models import User, Group
 from django.contrib.auth import login, logout
-from users.forms import CustomRegistrationForm, AssignRoleForm, CreateGroupForm, CustomPasswordChangeForm, CustomPasswordResetForm
+from users.forms import CustomRegistrationForm, AssignRoleForm, CreateGroupForm, CustomPasswordChangeForm, CustomPasswordResetForm, CustomPasswordRestConfirmForm
 from django.contrib import messages
 from users.forms import LoginForm
 from django.contrib.auth.tokens import default_token_generator
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.db.models import Prefetch
-from django.contrib.auth.views import LoginView, PasswordChangeView, PasswordResetView
+from django.contrib.auth.views import LoginView, PasswordChangeView, PasswordResetView, PasswordResetConfirmView
 from django.views.generic import TemplateView
 from django.urls import reverse_lazy
 
@@ -168,7 +168,28 @@ class CustomPasswordResetView(PasswordResetView):
     template_name = 'registration/reset_password.html'
     success_url = reverse_lazy('sign-in')
     
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['protocol'] = 'https' if self.request.is_secure() else 'http'
+        context['domain'] = self.request.get_host()
+        print(context)
+        return context
+    
+    
     def form_valid(self, form):
         messages.success(
             self.request, 'A Reset email sent. Please check your email')
+        return super().form_valid(form)
+    
+  
+    
+class CustomPasswordRestConfirmView(PasswordResetConfirmView):
+    form_class = CustomPasswordRestConfirmForm
+    template_name = 'registration/reset_password.html'
+    success_url = reverse_lazy('sign-in')
+    
+    def form_valid(self, form):
+        messages.success(
+            self.request, 'Password reset successfully')
         return super().form_valid(form)

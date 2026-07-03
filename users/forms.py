@@ -3,7 +3,7 @@ import re
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User, Group, Permission
 from tasks.forms import StyledFormMixin
-from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm, PasswordResetForm
+from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm, PasswordResetForm, SetPasswordForm
 
 
 class RegisterForm(UserCreationForm):
@@ -105,4 +105,8 @@ class CustomPasswordChangeForm(StyledFormMixin, PasswordChangeForm):
 
 
 class CustomPasswordResetForm(StyledFormMixin, PasswordResetForm):
+    pass
+
+
+class CustomPasswordRestConfirmForm(StyledFormMixin, SetPasswordForm):
     pass

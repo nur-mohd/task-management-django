@@ -293,7 +293,7 @@ def task_details(request, task_id):
     status_choices = Task.STATUS_CHOICES
     if request.method == 'POST':
         selected_status = request.POST.get('task_status')
-        print(selected_status)
+        # print(selected_status)
         task.status = selected_status
         task.save()
         return redirect('task-details', task.id)
