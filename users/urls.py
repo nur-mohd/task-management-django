@@ -1,7 +1,5 @@
 from django.urls import path
-from users.views import sign_up, sign_in, sign_out, activate_user, admin_dashboard, assign_role, create_group,group_list, CustomLoginView
-from django.views.generic import TemplateView
-
+from users.views import sign_up, sign_in, sign_out, activate_user, admin_dashboard, assign_role, create_group,group_list, CustomLoginView, ProfileView
 
 
 urlpatterns = [
@@ -14,5 +12,5 @@ urlpatterns = [
     path('admin/<int:user_id>/assign-role/', assign_role, name="assign-role"),
     path('admin/create-group/', create_group, name="create-group"),
     path('admin/group-list/', group_list, name="group-list"),
-    path('profile/', TemplateView.as_view(template_name='accounts/profile.html'))
+    path('profile/', ProfileView.as_view(template_name='accounts/profile.html'))
 ]
