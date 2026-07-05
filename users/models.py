@@ -1,7 +1,8 @@
 from django.db import models
-from django.contrib.auth.models import User
+from django.contrib.auth.models import AbstractUser
 
 # Create your models here.
+'''
 class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, primary_key=True)
     profile_image = models.ImageField(upload_to='profile_images', blank=True)
@@ -9,3 +10,12 @@ class UserProfile(models.Model):
     
     def __str__(self):
         return f'{self.user.username} profile'
+        
+'''   
+
+class CustomUser(AbstractUser):
+    profile_image = models.ImageField(upload_to='profile_images', blank=True, default='profile_images/passport-nur')
+    bio = models.TextField(blank=True)
+    
+    def __str__(self):
+        return self.username

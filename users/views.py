@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, HttpResponse
-from django.contrib.auth.models import User, Group
+from django.contrib.auth.models import Group
 from django.contrib.auth import login, logout
 from users.forms import CustomRegistrationForm, AssignRoleForm, CreateGroupForm, CustomPasswordChangeForm, CustomPasswordResetForm, CustomPasswordRestConfirmForm, EditProfileForm
 from django.contrib import messages
@@ -11,13 +11,13 @@ from django.db.models import Prefetch
 from django.contrib.auth.views import LoginView, PasswordChangeView, PasswordResetView, PasswordResetConfirmView
 from django.views.generic import TemplateView, UpdateView
 from django.urls import reverse_lazy
-from users.models import UserProfile
+from django.contrib.auth import get_user_model
 
 
-
+User = get_user_model()
 
 # Create your views here.
-
+'''   COMMENTS
 class EditProfileView(LoginRequiredMixin, UpdateView):
     model = User
     form_class = EditProfileForm
@@ -46,7 +46,26 @@ class EditProfileView(LoginRequiredMixin, UpdateView):
     def form_valid(self, form):
         form.save(commit=True)
         return redirect('profile')
-        
+ 
+'''        
+
+
+
+class EditProfileView(LoginRequiredMixin, UpdateView):
+    model = User
+    form_class = EditProfileForm
+    template_name = 'accounts/update_profile.html'
+    context_object_name = 'form'
+
+    def get_object(self):
+        return self.request.user
+
+
+    def form_valid(self, form):
+        form.save()
+        return redirect('profile')
+
+
 
 # Test For users
 def is_admin(user):
@@ -183,17 +202,15 @@ class ProfileView(LoginRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         user = self.request.user
-        user_profile, _ = UserProfile.objects.get_or_create(user=user)
         
         context['name'] = user.get_full_name()
         context['username'] = user.username
         context['email'] = user.email
-        context['bio'] = user_profile.bio
-        context['profile_image'] = user_profile.profile_image
+        context['bio'] = user.bio
+        context['profile_image'] = user.profile_image
         
         context['member_since'] = user.date_joined
         context['last_login'] = user.last_login
-        
         return context
     
     

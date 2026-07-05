@@ -1,9 +1,14 @@
 from django import forms
 import re
 from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth.models import User, Group, Permission
+from django.contrib.auth.models import Group, Permission
 from tasks.forms import StyledFormMixin
 from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm, PasswordResetForm, SetPasswordForm
+from users.models import CustomUser
+from django.contrib.auth import get_user_model
+
+
+User = get_user_model()
 
 
 class RegisterForm(UserCreationForm):
@@ -112,6 +117,7 @@ class CustomPasswordRestConfirmForm(StyledFormMixin, SetPasswordForm):
     pass
 
 
+'''     ..... <<<<  COMMENTS  >>>>>.....
 
 class EditProfileForm(StyledFormMixin, forms.ModelForm):
     class Meta:
@@ -148,3 +154,11 @@ class EditProfileForm(StyledFormMixin, forms.ModelForm):
             user.save()
 
         return user
+        
+'''        
+
+
+class EditProfileForm(StyledFormMixin, forms.ModelForm):
+    class Meta:
+        model = CustomUser
+        fields = ['email', 'first_name', 'last_name', 'bio', 'profile_image']
